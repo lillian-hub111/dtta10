@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Thi Tiếng Anh Vào 10 - Thanh Hóa - Mã Đề 004</title>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --success: #28a745;
+            --danger: #dc3545;
+            --bg: #f8f9fa;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h2, h3 {
+            color: var(--primary);
+            text-align: center;
+        }
+        .header-info {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+        }
+        .section-title {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .question {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ccc;
+        }
+        
+        /* Input Styles */
+        input[type="text"] {
+            border: 1px solid #ced4da;
+            padding: 6px 10px;
+            border-radius: 4px;
+            width: 150px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        input[type="text"]:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        input[type="text"].long-input {
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        /* Style cho phần gạch chân ngữ âm */
+        u {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            font-weight: bold;
+            color: #d63384; 
+        }
+
+        /* Radio Styles */
+        .options label {
+            display: inline-block;
+            margin-right: 15px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+        .options label:hover {
+            background-color: #f0f0f0;
+        }
+        .label-correct {
+            background-color: #d4edda !important;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .label-wrong {
+            background-color: #f8d7da !important;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            text-decoration: line-through;
+        }
+
+        /* Word Bank */
+        .word-bank {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 15px;
+            background: #e3f2fd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        .word-item {
+            background: white;
+            padding: 5px 15px;
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            font-weight: bold;
+            color: var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Feedback Buttons & Messages */
+        .check-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 5px;
+        }
+        .check-btn:hover { background-color: #004494; }
+        
+        .feedback-msg {
+            display: block; 
+            margin-top: 5px;
+            font-size: 0.95em;
+            font-weight: bold;
+        }
+        .msg-correct { color: var(--success); }
+        .msg-wrong { color: var(--danger); }
+
+        /* Reading passage input align */
+        .reading-input {
+            width: 100px !important;
+            margin: 0 5px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .options label { display: block; margin-bottom: 5px; }
+            input[type="text"] { width: 100%; margin-bottom: 10px; }
+            .reading-input { width: 40% !important; display: inline-block;}
+            .check-btn { margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-info">
+        <h2>SỞ GIÁO DỤC VÀ ĐÀO TẠO THANH HÓA</h2>
+        <h3>KỲ THI TUYỂN SINH LỚP 10 THPT - MÃ ĐỀ 004</h3>
+        <p>Môn: TIẾNG ANH | Thời gian: 60 phút</p>
+    </div>
+
+    <div class="section">
+        <div class="section-title">PHẦN A: NGỮ ÂM (1.0 điểm)</div>
+        <p><b>I. Chọn từ có phần gạch chân được phát âm khác so với các từ còn lại:</b></p>
+        
+        <div class="question" id="q1">
+            1. 
+            <div class="options">
+                <label><input type="radio" name="q1" value="A" onclick="checkRadio('q1', 'A')"> A. garb<u>a</u>ge</label>
+                <label><input type="radio" name="q1" value="B" onclick="checkRadio('q1', 'B')"> B. stand<u>a</u>rd</label>
+                <label><input type="radio" name="q1" value="C" onclick="checkRadio('q1', 'C')"> C. sol<u>ar</u></label>
+                <label><input type="radio" name="q1" value="D" onclick="checkRadio('q1', 'D')"> D. lun<u>ar</u></label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+        
+        <div class="question" id="q2">
+            2. 
+            <div class="options">
+                <label><input type="radio" name="q2" value="A" onclick="checkRadio('q2', 'A')"> A. cover<u>ed</u></label>
+                <label><input type="radio" name="q2" value="B" onclick="checkRadio('q2', 'B')"> B. install<u>ed</u></label>
+                <label><input type="radio" name="q2" value="C" onclick="checkRadio('q2', 'C')"> C. describ<u>ed</u></label>
+                <label><input type="radio" name="q2" value="D" onclick="checkRadio('q2', 'D')"> D. decorat<u>ed</u></label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+
+        <div class="question" id="q3">
+            3. 
+            <div class="options">
+                <label><input type="radio" name="q3" value="A" onclick="checkRadio('q3', 'A')"> A. <u>ch</u>opstick</label>
+                <label><input type="radio" name="q3" value="B" onclick="checkRadio('q3', 'B')"> B. <u>ch</u>arity</label>
+                <label><input type="radio" name="q3" value="C" onclick="checkRadio('q3', 'C')"> C. <u>ch</u>ildren</label>
+                <label><input type="radio" name="q3" value="D" onclick="checkRadio('q3', 'D')"> D. <u>ch</u>ristmas</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+
+        <p><b>II. Chọn từ có trọng âm chính rơi vào vị trí khác so với các từ còn lại:</b></p>
+        
+        <div class="question" id="q4">
+            4. 
+            <div class="options">
+                <label><input type="radio" name="q4" value="A" onclick="checkRadio('q4', 'A')"> A. celebrate</label>
+                <label><input type="radio" name="q4" value="B" onclick="checkRadio('q4', 'B')"> B. consider</label>
+                <label><input type="radio" name="q4" value="C" onclick="checkRadio('q4', 'C')"> C. expression</label>
+                <label><input type="radio" name="q4" value="D" onclick="checkRadio('q4', 'D')"> D. criteria</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+
+        <div class="question" id="q5">
+            5. 
+            <div class="options">
+                <label><input type="radio" name="q5" value="A" onclick="checkRadio('q5', 'A')"> A. partner</label>
+                <label><input type="radio" name="q5" value="B" onclick="checkRadio('q5', 'B')"> B. between</label>
+                <label><input type="radio" name="q5" value="C" onclick="checkRadio('q5', 'C')"> C. visit</label>
+                <label><input type="radio" name="q5" value="D" onclick="checkRadio('q5', 'D')"> D. program</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">PHẦN B: NGỮ PHÁP VÀ TỪ VỰNG (4.0 điểm)</div>
+        
+        <p><b>I. Cho dạng đúng của từ trong ngoặc (Word form):</b></p>
+        <div class="question">
+            6. There are many <input type="text" id="q6"> <button class="check-btn" onclick="checkInput('q6')">Kiểm tra</button> in our country of a year. (CELEBRATE)
+            <span class="feedback-msg"></span>
+        </div>
+        <div class="question">
+            7. Do you know what the <input type="text" id="q7"> <button class="check-btn" onclick="checkInput('q7')">Kiểm tra</button> of river is? (DEEP)
+            <span class="feedback-msg"></span>
+        </div>
+        <div class="question">
+            8. You must be <input type="text" id="q8"> <button class="check-btn" onclick="checkInput('q8')">Kiểm tra</button> when you open that door. (CARE)
+            <span class="feedback-msg"></span>
+        </div>
+        <div class="question">
+            9. We can save <input type="text" id="q9"> <button class="check-btn" onclick="checkInput('q9')">Kiểm tra</button> resources by using solar energy. (NATURE)
+            <span class="feedback-msg"></span>
+        </div>
+        <div class="question">
+            10. We can't clean up our <input type="text" id="q10"> <button class="check-btn" onclick="checkInput('q10')">Kiểm tra</button> rivers and seas over night. (POLLUTE)
+            <span class="feedback-msg"></span>
+        </div>
+
+        <p><b>II. Cho dạng đúng của động từ trong ngoặc:</b></p>
+        <div class="question">11. I'm sorry. I (not finish) <input type="text" id="q11"> <button class="check-btn" onclick="checkInput('q11')">Kiểm tra</button> this work yet. <span class="feedback-msg"></span></div>
+        <div class="question">12. Poems as well as plays (write) <input type="text" id="q12"> <button class="check-btn" onclick="checkInput('q12')">Kiểm tra</button> by Shakespeare. <span class="feedback-msg"></span></div>
+        <div class="question">13. She is having an examination. She wishes she (spend) <input type="text" id="q13"> <button class="check-btn" onclick="checkInput('q13')">Kiểm tra</button> a day off on a farm now. <span class="feedback-msg"></span></div>
+        <div class="question">14. We hate (watch) <input type="text" id="q14"> <button class="check-btn" onclick="checkInput('q14')">Kiểm tra</button> the advertising program on TV. <span class="feedback-msg"></span></div>
+        <div class="question">15. I had a phone call while I (surf) <input type="text" id="q15"> <button class="check-btn" onclick="checkInput('q15')">Kiểm tra</button> the web. <span class="feedback-msg"></span></div>
+
+        <p><b>III. Chọn một đáp án đúng:</b></p>
+        
+        <div class="question" id="q16">
+            16. I can't understand the French visitors. I wish I ______ French.<br>
+            <div class="options">
+                <label><input type="radio" name="q16" value="A" onclick="checkRadio('q16', 'A')"> A. knew</label>
+                <label><input type="radio" name="q16" value="B" onclick="checkRadio('q16', 'B')"> B. will know</label>
+                <label><input type="radio" name="q16" value="C" onclick="checkRadio('q16', 'C')"> C. know</label>
+                <label><input type="radio" name="q16" value="D" onclick="checkRadio('q16', 'D')"> D. have known</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+        
+        <div class="question" id="q17">
+            17. The church ______ about 100 years ago.<br>
+            <div class="options">
+                <label><input type="radio" name="q17" value="A" onclick="checkRadio('q17', 'A')"> A. is built</label>
+                <label><input type="radio" name="q17" value="B" onclick="checkRadio('q17', 'B')"> B. was built</label>
+                <label><input type="radio" name="q17" value="C" onclick="checkRadio('q17', 'C')"> C. will be built</label>
+                <label><input type="radio" name="q17" value="D" onclick="checkRadio('q17', 'D')"> D. has been built</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+        
+        <div class="question" id="q18">
+            18. People in Israel are going to celebrate their festival ______ is called Passover.<br>
+            <div class="options">
+                <label><input type="radio" name="q18" value="A" onclick="checkRadio('q18', 'A')"> A. whose</label>
+                <label><input type="radio" name="q18" value="B" onclick="checkRadio('q18', 'B')"> B. who</label>
+                <label><input type="radio" name="q18" value="C" onclick="checkRadio('q18', 'C')"> C. which</label>
+                <label><input type="radio" name="q18" value="D" onclick="checkRadio('q18', 'D')"> D. where</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+
+        <div class="question" id="q19">
+            19. ______ I was really tired, I couldn't sleep.<br>
+            <div class="options">
+                <label><input type="radio" name="q19" value="A" onclick="checkRadio('q19', 'A')"> A. Even though</label>
+                <label><input type="radio" name="q19" value="B" onclick="checkRadio('q19', 'B')"> B. So</label>
+                <label><input type="radio" name="q19" value="C" onclick="checkRadio('q19', 'C')"> C. Therefore</label>
+                <label><input type="radio" name="q19" value="D" onclick="checkRadio('q19', 'D')"> D. Because of</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+
+        <div class="question" id="q20">
+            20. Lan is very tired ______ she has to finish her assignment before going to bed.<br>
+            <div class="options">
+                <label><input type="radio" name="q20" value="A" onclick="checkRadio('q20', 'A')"> A. Although</label>
+                <label><input type="radio" name="q20" value="B" onclick="checkRadio('q20', 'B')"> B. So</label>
+                <label><input type="radio" name="q20" value="C" onclick="checkRadio('q20', 'C')"> C. Therefore</label>
+                <label><input type="radio" name="q20" value="D" onclick="checkRadio('q20', 'D')"> D. However</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+
+        <div class="question" id="q21">
+            21. I suggest ______ some money for poor children.<br>
+            <div class="options">
+                <label><input type="radio" name="q21" value="A" onclick="checkRadio('q21', 'A')"> A. raise</label>
+                <label><input type="radio" name="q21" value="B" onclick="checkRadio('q21', 'B')"> B. to raise</label>
+                <label><input type="radio" name="q21" value="C" onclick="checkRadio('q21', 'C')"> C. raised</label>
+                <label><input type="radio" name="q21" value="D" onclick="checkRadio('q21', 'D')"> D. raising</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+
+        <div class="question" id="q22">
+            22. She asked me if I ______ a laptop computer the following day.<br>
+            <div class="options">
+                <label><input type="radio" name="q22" value="A" onclick="checkRadio('q22', 'A')"> A. buy</label>
+                <label><input type="radio" name="q22" value="B" onclick="checkRadio('q22', 'B')"> B. will buy</label>
+                <label><input type="radio" name="q22" value="C" onclick="checkRadio('q22', 'C')"> C. bought</label>
+                <label><input type="radio" name="q22" value="D" onclick="checkRadio('q22', 'D')"> D. would buy</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+
+        <div class="question" id="q23">
+            23. I ______ telephone her if I knew her number.<br>
+            <div class="options">
+                <label><input type="radio" name="q23" value="A" onclick="checkRadio('q23', 'A')"> A. would</label>
+                <label><input type="radio" name="q23" value="B" onclick="checkRadio('q23', 'B')"> B. have to</label>
+                <label><input type="radio" name="q23" value="C" onclick="checkRadio('q23', 'C')"> C. will</label>
+                <label><input type="radio" name="q23" value="D" onclick="checkRadio('q23', 'D')"> D. shall</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+
+        <div class="question" id="q24">
+            24. Honda motorbikes ______ in Viet Nam.<br>
+            <div class="options">
+                <label><input type="radio" name="q24" value="A" onclick="checkRadio('q24', 'A')"> A. produce</label>
+                <label><input type="radio" name="q24" value="B" onclick="checkRadio('q24', 'B')"> B. will produce</label>
+                <label><input type="radio" name="q24" value="C" onclick="checkRadio('q24', 'C')"> C. are produced</label>
+                <label><input type="radio" name="q24" value="D" onclick="checkRadio('q24', 'D')"> D. would be produced</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+
+        <div class="question" id="q25">
+            25. We have learnt English ______ 2001.<br>
+            <div class="options">
+                <label><input type="radio" name="q25" value="A" onclick="checkRadio('q25', 'A')"> A. for</label>
+                <label><input type="radio" name="q25" value="B" onclick="checkRadio('q25', 'B')"> B. since</label>
+                <label><input type="radio" name="q25" value="C" onclick="checkRadio('q25', 'C')"> C. in</label>
+                <label><input type="radio" name="q25" value="D" onclick="checkRadio('q25', 'D')"> D. during</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">PHẦN C: ĐỌC HIỂU (3.0 điểm)</div>
+        
+        <p><b>I. Điền từ thích hợp trong khung vào chỗ trống:</b> (Gõ đáp án vào ô)</p>
+        
+        <div class="word-bank">
+            <span class="word-item">in</span>
+            <span class="word-item">and</span>
+            <span class="word-item">than</span>
+            <span class="word-item">are</span>
+            <span class="word-item">at</span>
+        </div>
+
+        <div style="line-height: 2.5; background: #fff; padding: 15px; border-radius: 5px; border: 1px solid #ddd;">
+            One of the main sources for the spreading of news and events throughout the world is the newspaper. The purpose of newspapers is to inform the public of political, social economic (26) <input type="text" class="reading-input" id="q26"> <button class="check-btn" onclick="checkInput('q26')">✓</button> entertainment happenings, among other things. Generally, there (27) <input type="text" class="reading-input" id="q27"> <button class="check-btn" onclick="checkInput('q27')">✓</button> three types of newspapers: daily newspapers, weekly newspapers, and special-interest newspapers. Daily newspapers publish (28) <input type="text" class="reading-input" id="q28"> <button class="check-btn" onclick="checkInput('q28')">✓</button> least one edition every weekday. Weekly newspapers print once a week and cover news of interest to readers in a smaller area (29) <input type="text" class="reading-input" id="q29"> <button class="check-btn" onclick="checkInput('q29')">✓</button> that of a daily paper. To some extent, e-newspapers are cheap, up-to-date, and convenient for most readers (30) <input type="text" class="reading-input" id="q30"> <button class="check-btn" onclick="checkInput('q30')">✓</button> the world.
+        </div>
+
+        <p style="margin-top:20px"><b>II. Đọc đoạn văn sau và chọn một đáp án đúng:</b></p>
+        
+        <div class="question" id="q31">
+            31. People with back problems might go cycling because ______<br>
+            <div class="options">
+                <label><input type="radio" name="q31" value="A" onclick="checkRadio('q31', 'A')"> A. it enables them to carry the weight of their body on their feet</label>
+                <label><input type="radio" name="q31" value="B" onclick="checkRadio('q31', 'B')"> B. it does not make them carry the weight of their body on their feet</label>
+                <label><input type="radio" name="q31" value="C" onclick="checkRadio('q31', 'C')"> C. it helps to make their backs become stronger</label>
+                <label><input type="radio" name="q31" value="D" onclick="checkRadio('q31', 'D')"> D. it helps them to relieve their backache</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+
+        <div class="question" id="q32">
+            32. All forms of exercise must be started ______<br>
+            <div class="options">
+                <label><input type="radio" name="q32" value="A" onclick="checkRadio('q32', 'A')"> A. gradually</label>
+                <label><input type="radio" name="q32" value="B" onclick="checkRadio('q32', 'B')"> B. quickly</label>
+                <label><input type="radio" name="q32" value="C" onclick="checkRadio('q32', 'C')"> C. strenuously</label>
+                <label><input type="radio" name="q32" value="D" onclick="checkRadio('q32', 'D')"> D. violently</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+
+        <div class="question" id="q33">
+            33. According to the writer, it is best to go cycling ______<br>
+            <div class="options">
+                <label><input type="radio" name="q33" value="A" onclick="checkRadio('q33', 'A')"> A. once a week</label>
+                <label><input type="radio" name="q33" value="B" onclick="checkRadio('q33', 'B')"> B. at least two or three times a week</label>
+                <label><input type="radio" name="q33" value="C" onclick="checkRadio('q33', 'C')"> C. at least two or three times a day</label>
+                <label><input type="radio" name="q33" value="D" onclick="checkRadio('q33', 'D')"> D. every day</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+
+        <div class="question" id="q34">
+            34. You should not worry about the shortness of breath because ______<br>
+            <div class="options">
+                <label><input type="radio" name="q34" value="A" onclick="checkRadio('q34', 'A')"> A. it shows that there is something wrong with your heart</label>
+                <label><input type="radio" name="q34" value="B" onclick="checkRadio('q34', 'B')"> B. it shows that you should stop and take a rest</label>
+                <label><input type="radio" name="q34" value="C" onclick="checkRadio('q34', 'C')"> C. it is a sign of exercise having the right effect</label>
+                <label><input type="radio" name="q34" value="D" onclick="checkRadio('q34', 'D')"> D. it is a sign of your getting rid of your heart problem</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+
+        <div class="question" id="q35">
+            35. Which of the following is NOT included in the advantages of cycling?<br>
+            <div class="options">
+                <label><input type="radio" name="q35" value="A" onclick="checkRadio('q35', 'A')"> A. Giving you a stronger heart</label>
+                <label><input type="radio" name="q35" value="B" onclick="checkRadio('q35', 'B')"> B. Increasing your strength and energy</label>
+                <label><input type="radio" name="q35" value="C" onclick="checkRadio('q35', 'C')"> C. Giving you better muscles</label>
+                <label><input type="radio" name="q35" value="D" onclick="checkRadio('q35', 'D')"> D. Making you look younger</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+
+        <p><b>III. Chọn một đáp án trong số A, B, C hoặc D điền vào mỗi chỗ trống:</b></p>
+        <div class="question" id="q36">
+            36. It is ______ that every year 100,000 square kilometers of rain forests are destroyed.<br>
+            <div class="options">
+                <label><input type="radio" name="q36" value="A" onclick="checkRadio('q36', 'A')"> A. exhausted</label>
+                <label><input type="radio" name="q36" value="B" onclick="checkRadio('q36', 'B')"> B. pleasure</label>
+                <label><input type="radio" name="q36" value="C" onclick="checkRadio('q36', 'C')"> C. interesting</label>
+                <label><input type="radio" name="q36" value="D" onclick="checkRadio('q36', 'D')"> D. estimated</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+        <div class="question" id="q37">
+            37. ...destroyed for ______ of wood paper and fuel...<br>
+            <div class="options">
+                <label><input type="radio" name="q37" value="A" onclick="checkRadio('q37', 'A')"> A. bring</label>
+                <label><input type="radio" name="q37" value="B" onclick="checkRadio('q37', 'B')"> B. supply</label>
+                <label><input type="radio" name="q37" value="C" onclick="checkRadio('q37', 'C')"> C. support</label>
+                <label><input type="radio" name="q37" value="D" onclick="checkRadio('q37', 'D')"> D. suggest</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+        <div class="question" id="q38">
+            38. ...as well as for the residence and ______ land.<br>
+            <div class="options">
+                <label><input type="radio" name="q38" value="A" onclick="checkRadio('q38', 'A')"> A. planting</label>
+                <label><input type="radio" name="q38" value="B" onclick="checkRadio('q38', 'B')"> B. field</label>
+                <label><input type="radio" name="q38" value="C" onclick="checkRadio('q38', 'C')"> C. farming</label>
+                <label><input type="radio" name="q38" value="D" onclick="checkRadio('q38', 'D')"> D. rice</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+        <div class="question" id="q39">
+            39. Destroying rain forests, ______, is destroying our environment.<br>
+            <div class="options">
+                <label><input type="radio" name="q39" value="A" onclick="checkRadio('q39', 'A')"> A. moreover</label>
+                <label><input type="radio" name="q39" value="B" onclick="checkRadio('q39', 'B')"> B. however</label>
+                <label><input type="radio" name="q39" value="C" onclick="checkRadio('q39', 'C')"> C. so</label>
+                <label><input type="radio" name="q39" value="D" onclick="checkRadio('q39', 'D')"> D. therefore</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+        <div class="question" id="q40">
+            40. Saving rain forests is a(n) ______ problem.<br>
+            <div class="options">
+                <label><input type="radio" name="q40" value="A" onclick="checkRadio('q40', 'A')"> A. national</label>
+                <label><input type="radio" name="q40" value="B" onclick="checkRadio('q40', 'B')"> B. international</label>
+                <label><input type="radio" name="q40" value="C" onclick="checkRadio('q40', 'C')"> C. worldwide</label>
+                <label><input type="radio" name="q40" value="D" onclick="checkRadio('q40', 'D')"> D. world</label>
+            </div>
+            <span class="feedback-msg"></span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">PHẦN D: VIẾT (2.0 điểm)</div>
+        <p><b>I. Viết lại câu bắt đầu bằng từ gợi ý:</b></p>
+        
+        <div class="question">
+            41. The man is my new boss. He is talking to the lady over there.<br>
+            → The man <input type="text" id="q41" class="long-input"> <button class="check-btn" onclick="checkInput('q41')">Kiểm tra</button>
+            <span class="feedback-msg"></span>
+        </div>
+        <div class="question">
+            42. "Does Mr. Pike live here?" the postman asked the boy.<br>
+            → The postman asked <input type="text" id="q42" class="long-input"> <button class="check-btn" onclick="checkInput('q42')">Kiểm tra</button>
+            <span class="feedback-msg"></span>
+        </div>
+        <div class="question">
+            43. They will build a new school next month.<br>
+            → A new school <input type="text" id="q43" class="long-input"> <button class="check-btn" onclick="checkInput('q43')">Kiểm tra</button>
+            <span class="feedback-msg"></span>
+        </div>
+        <div class="question">
+            44. Finding an apartment in a big city is not easy.<br>
+            → It is <input type="text" id="q44" class="long-input"> <button class="check-btn" onclick="checkInput('q44')">Kiểm tra</button>
+            <span class="feedback-msg"></span>
+        </div>
+        <div class="question">
+            45. We succeeded in digging the Panama canal.<br>
+            → We <input type="text" id="q45" class="long-input"> <button class="check-btn" onclick="checkInput('q45')">Kiểm tra</button>
+            <span class="feedback-msg"></span>
+        </div>
+
+        <p><b>II. Viết lại câu dùng từ trong ngoặc:</b></p>
+        <div class="question">
+            46. There is no point in making him get up early. (WORTH)<br>
+            → It's <input type="text" id="q46" class="long-input"> <button class="check-btn" onclick="checkInput('q46')">Kiểm tra</button>
+            <span class="feedback-msg"></span>
+        </div>
+        <div class="question">
+            47. She prefers staying at home to going out. (BETTER)<br>
+            → She likes <input type="text" id="q47" class="long-input"> <button class="check-btn" onclick="checkInput('q47')">Kiểm tra</button>
+            <span class="feedback-msg"></span>
+        </div>
+        <div class="question">
+            48. He has never been late for work. (NEVER)<br>
+            → Never <input type="text" id="q48" class="long-input"> <button class="check-btn" onclick="checkInput('q48')">Kiểm tra</button>
+            <span class="feedback-msg"></span>
+        </div>
+        <div class="question">
+            49. I fell asleep because the film was boring. (SO)<br>
+            → The film <input type="text" id="q49" class="long-input"> <button class="check-btn" onclick="checkInput('q49')">Kiểm tra</button>
+            <span class="feedback-msg"></span>
+        </div>
+        <div class="question">
+            50. Lan often cries when she meets with difficulties. (ACCUSTOMED)<br>
+            → Lan is <input type="text" id="q50" class="long-input"> <button class="check-btn" onclick="checkInput('q50')">Kiểm tra</button>
+            <span class="feedback-msg"></span>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <button onclick="location.reload()" style="padding: 12px 25px; background: #6c757d; color: white; border: none; border-radius: 5px; cursor: pointer; font-size:16px;">Làm lại từ đầu</button>
+    </div>
+
+</div>
+
+<script>
+    const answers = {
+        // PHONETICS
+        q1: "A", // garbage /ɪ/ vs others /ə/
+        q2: "D", // decorated /ɪd/ vs /d/
+        q3: "D", // christmas /k/ vs /tʃ/
+        q4: "A", // celebrate (1) vs (2)
+        q5: "B", // between (2) vs (1)
+        
+        // GRAMMAR & VOCAB
+        q6: ["celebrations"],
+        q7: ["depth"],
+        q8: ["careful"],
+        q9: ["natural"],
+        q10: ["polluted"],
+        
+        q11: ["haven't finished", "have not finished"],
+        q12: ["were written"],
+        q13: ["spent"],
+        q14: ["watching"],
+        q15: ["was surfing"],
+        
+        q16: "A", q17: "B", q18: "C", q19: "A", q20: "D",
+        q21: "D", q22: "D", q23: "A", q24: "C", q25: "B",
+
+        // READING
+        q26: ["and"], q27: ["are"], q28: ["at"], q29: ["than"], q30: ["in"],
+        
+        q31: "B", q32: "A", q33: "B", q34: "C", q35: "D",
+        q36: "D", q37: "B", q38: "C", q39: "A", q40: "B", // Q39 is 'moreover' based on PDF key
+
+        // WRITING
+        q41: ["talking to the lady over there is my new boss", "who is talking to the lady over there is my new boss"],
+        q42: ["the boy if mr pike lived there", "the boy if mr. pike lived there"],
+        q43: ["will be built next month"],
+        q44: ["not easy to find an apartment in a big city"],
+        q45: ["managed to dig the panama canal"],
+        
+        q46: ["not worth making him get up early"],
+        q47: ["staying at home better than going out"],
+        q48: ["has he been late for work"],
+        q49: ["was so boring that i fell asleep"],
+        q50: ["accustomed to crying when she meets with difficulties"]
+    };
+
+    function checkRadio(qId, val) {
+        const correct = answers[qId];
+        const container = document.getElementById(qId);
+        const feedback = container.querySelector('.feedback-msg');
+        
+        const labels = container.querySelectorAll('.options label');
+        labels.forEach(label => {
+            const input = label.querySelector('input');
+            if (input.value === correct) label.classList.add('label-correct');
+            if (input.value === val && val !== correct) label.classList.add('label-wrong');
+        });
+
+        if (val === correct) {
+            feedback.innerHTML = `<span class="msg-correct">✓ Chính xác!</span>`;
+        } else {
+            feedback.innerHTML = `<span class="msg-wrong">✗ Sai rồi! Đáp án đúng là ${correct}</span>`;
+        }
+    }
+
+    function checkInput(qId) {
+        const input = document.getElementById(qId);
+        const feedback = input.parentNode.querySelector('.feedback-msg') || input.nextElementSibling.nextElementSibling || input.parentNode;
+        
+        // Setup feedback location for Reading gap-fill if missing
+        let feedbackElem;
+        if (input.parentNode.querySelector('.feedback-msg')) {
+            feedbackElem = input.parentNode.querySelector('.feedback-msg');
+        } else {
+             if (!input.parentNode.querySelector('.reading-feedback')) {
+                let span = document.createElement('span');
+                span.className = 'reading-feedback feedback-msg';
+                input.parentNode.insertBefore(span, input.nextSibling.nextSibling); 
+             }
+             feedbackElem = input.parentNode.querySelector('.reading-feedback');
+        }
+
+        let val = input.value.trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.!?]$/, '');
+        let ansData = answers[qId];
+        let isCorrect = false;
+        
+        if (Array.isArray(ansData)) {
+            isCorrect = ansData.some(ans => val === ans.toLowerCase().replace(/[.!?]$/, ''));
+        } else {
+            isCorrect = (val === ansData.toLowerCase());
+        }
+
+        if (isCorrect) {
+            input.style.borderColor = "var(--success)";
+            input.style.backgroundColor = "#e8f5e9";
+            input.style.color = "var(--success)";
+            feedbackElem.innerHTML = `<span class="msg-correct">✓ Đúng</span>`;
+        } else {
+            input.style.borderColor = "var(--danger)";
+            input.style.backgroundColor = "#fbe9eb";
+            input.style.color = "var(--danger)";
+            
+            let fullAnswer = Array.isArray(ansData) ? ansData[0] : ansData;
+            fullAnswer = fullAnswer.charAt(0).toUpperCase() + fullAnswer.slice(1);
+            feedbackElem.innerHTML = `<span class="msg-wrong">✗ Đáp án: ${fullAnswer}</span>`;
+        }
+    }
+</script>
+
+</body>
+</html>
